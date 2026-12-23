@@ -26,19 +26,19 @@ const defaults = {
 };
 
 const spellData = [
-  {name:'Fire Bolt',level:'cantrip',type:'Tiefling',tags:['Action','120 ft'],desc:'פגיעת אש מרחוק. מגיע מ־Infernal Legacy.'},
-  {name:'Thaumaturgy',level:'cantrip',type:'Tiefling',tags:['Action','Utility'],desc:'אפקטים דרמטיים קטנים. קול, אורות וסימנים על־טבעיים.'},
-  {name:'True Strike',level:'cantrip',type:'Bard',tags:['Action','Attack'],desc:'קסם התקפי שמשתלב עם נשק.'},
-  {name:'Mage Hand',level:'cantrip',type:'Bard',tags:['Action','30 ft'],desc:'יד קסומה להזזה ומניפולציה של חפצים.'},
-  {name:'Dissonant Whispers',level:'1',type:'Bard',tags:['Action','60 ft','Enchantment'],desc:'לחישה צורמת שעושה Psychic damage ויכולה לגרום למטרה לברוח.'},
-  {name:"Tasha's Hideous Laughter",level:'1',type:'Bard',tags:['Action','Concentration','Enchantment'],desc:'המטרה נופלת וצוחקת, Prone ו־Incapacitated כל עוד הקסם מחזיק.'},
-  {name:'Thunderwave',level:'1',type:'Bard',tags:['Action','15 ft cube'],desc:'גל רעם שעושה נזק ודוחף אויבים 10 ft ממך.'},
-  {name:'Healing Word',level:'1',type:'Bard',tags:['Bonus Action','60 ft'],desc:'ריפוי מרחוק כ־Bonus Action. קסם החילוץ הקלאסי.'},
-  {name:'Detect Thoughts',level:'2',type:'Bard',tags:['Action','Concentration','30 ft'],desc:'קוראת מחשבות שטחיות, ויכולה לנסות לחדור לעומק לרגש, פחד או משהו גדול שיושב בראש.'},
-  {name:'Phantasmal Force',level:'2',type:'Bard',tags:['Action','Concentration','Illusion'],desc:'יוצרת אשליה בתוך הראש של יצור אחד. הוא חווה אותה כאמיתית, ואשליה מסוכנת יכולה גם לעשות Psychic damage.'},
-  {name:'Charm Person',level:'1',type:'auto',tags:['Glamour','Enchantment'],desc:'מוכן תמיד בזכות College of Glamour. לא נספר בתוך ששת הקסמים הרגילים.'},
-  {name:'Mirror Image',level:'2',type:'auto',tags:['Glamour','Illusion'],desc:'מוכן תמיד בזכות College of Glamour. יוצר כפילים אשלייתיים שמקשים לפגוע בך.'},
-  {name:'Hellish Rebuke',level:'1',type:'auto',tags:['Reaction','Tiefling','60 ft'],desc:'תגובה אחרי שמישהו פוגע בך. Infernal Legacy נותן פעם אחת בחינם בכל Long Rest.'}
+  {name:'Fire Bolt',level:'cantrip',type:'Tiefling',range:'120 ft',tags:['Action'],desc:'פגיעת אש מרחוק. מגיע מ־Infernal Legacy.'},
+  {name:'Thaumaturgy',level:'cantrip',type:'Tiefling',range:'30 ft',tags:['Action','Utility'],desc:'אפקטים דרמטיים קטנים. קול, אורות וסימנים על־טבעיים.'},
+  {name:'True Strike',level:'cantrip',type:'Bard',range:'Self • weapon range',tags:['Action','Attack'],desc:'קסם התקפי שמשתלב עם נשק. טווח הפגיעה בפועל נקבע לפי הנשק שבו משתמשים.'},
+  {name:'Mage Hand',level:'cantrip',type:'Bard',range:'30 ft',tags:['Action'],desc:'יד קסומה להזזה ומניפולציה של חפצים.'},
+  {name:'Dissonant Whispers',level:'1',type:'Bard',range:'60 ft',tags:['Action','Enchantment'],desc:'לחישה צורמת שעושה Psychic damage ויכולה לגרום למטרה לברוח.'},
+  {name:"Tasha's Hideous Laughter",level:'1',type:'Bard',range:'30 ft',tags:['Action','Concentration','Enchantment'],desc:'המטרה נופלת וצוחקת, Prone ו־Incapacitated כל עוד הקסם מחזיק.'},
+  {name:'Thunderwave',level:'1',type:'Bard',range:'Self • 15-ft Cube',tags:['Action'],desc:'גל רעם בקובייה של 15 ft שיוצאת ממך, עושה נזק ודוחפת אויבים 10 ft.'},
+  {name:'Healing Word',level:'1',type:'Bard',range:'60 ft',tags:['Bonus Action'],desc:'ריפוי מרחוק כ־Bonus Action. קסם החילוץ הקלאסי.'},
+  {name:'Detect Thoughts',level:'2',type:'Bard',range:'Self • thoughts within 30 ft',tags:['Action','Concentration'],desc:'קוראת מחשבות שטחיות של יצורים בטווח 30 ft, ויכולה לנסות לחדור לעומק לרגש, פחד או משהו גדול שיושב בראש.'},
+  {name:'Phantasmal Force',level:'2',type:'Bard',range:'60 ft',tags:['Action','Concentration','Illusion'],desc:'יוצרת אשליה בתוך הראש של יצור אחד. הוא חווה אותה כאמיתית, ואשליה מסוכנת יכולה גם לעשות Psychic damage.'},
+  {name:'Charm Person',level:'1',type:'auto',range:'30 ft',tags:['Glamour','Enchantment'],desc:'מוכן תמיד בזכות College of Glamour. לא נספר בתוך ששת הקסמים הרגילים.'},
+  {name:'Mirror Image',level:'2',type:'auto',range:'Self',tags:['Glamour','Illusion'],desc:'מוכן תמיד בזכות College of Glamour. יוצר כפילים אשלייתיים שמקשים לפגוע בך.'},
+  {name:'Hellish Rebuke',level:'1',type:'auto',range:'60 ft',tags:['Reaction','Tiefling'],desc:'תגובה אחרי שמישהו פוגע בך. Infernal Legacy נותן פעם אחת בחינם בכל Long Rest.'}
 ];
 
 let state = loadState();
@@ -107,7 +107,7 @@ function renderSpells(){
     const matchF=activeSpellFilter==='all'||String(s.level)===activeSpellFilter||(activeSpellFilter==='auto'&&s.type==='auto');
     return matchQ&&matchF;
   });
-  $('#spellGrid').innerHTML=list.map(s=>`<article class="spell-card"><div class="spell-top"><h3>${esc(s.name)}</h3><span class="badge">${s.level==='cantrip'?'Cantrip':'L'+s.level}</span></div><div class="spell-meta">${s.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p>${esc(s.desc)}</p></article>`).join('');
+  $('#spellGrid').innerHTML=list.map(s=>`<article class="spell-card"><div class="spell-top"><h3>${esc(s.name)}</h3><span class="badge">${s.level==='cantrip'?'Cantrip':'L'+s.level}</span></div><div class="spell-range"><span>⌖ RANGE</span><strong>${esc(s.range)}</strong></div><div class="spell-meta">${s.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p>${esc(s.desc)}</p></article>`).join('');
 }
 $$('#spellFilters button').forEach(b=>b.addEventListener('click',()=>{$$('#spellFilters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeSpellFilter=b.dataset.spellFilter;renderSpells();}));
 $('#spellSearch').addEventListener('input',renderSpells);
