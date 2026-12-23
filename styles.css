@@ -15,3 +15,15 @@ button,input,textarea,select{font:inherit}.app-shell{display:grid;grid-template-
 .spell-range{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 8px;padding:9px 10px;border-radius:12px;background:rgba(214,175,103,.07);border:1px solid rgba(214,175,103,.18)}
 .spell-range span{font-size:9px;letter-spacing:.14em;color:var(--gold)}
 .spell-range strong{font-size:12px;color:#f4e5bd;font-weight:700;text-align:left;direction:ltr}
+
+/* Supabase cloud sync */
+.cloud-card{border-color:rgba(111,74,165,.42);background:linear-gradient(145deg,rgba(39,24,48,.98),rgba(22,14,27,.98))}
+.cloud-card .badge.cloud-online{color:#b7f0ce;border-color:rgba(93,164,125,.55);background:rgba(93,164,125,.12)}
+.cloud-email-label{display:grid;gap:7px;color:var(--muted);font-size:12px;margin-top:16px}
+.cloud-email-label input{width:100%;border:1px solid var(--border);background:#120c16;color:var(--text);padding:12px 13px;border-radius:12px;outline:none;direction:ltr;text-align:left}
+.cloud-email-label input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,175,103,.1)}
+.cloud-status-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.cloud-status-grid>div{background:#130d17;border:1px solid var(--border);border-radius:14px;padding:12px}
+.cloud-status-grid span{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+.cloud-status-grid strong{font-size:13px;color:#f2dfaa}
+@media(max-width:480px){.cloud-status-grid{grid-template-columns:1fr}}

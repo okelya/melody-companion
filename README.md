@@ -1,63 +1,42 @@
-# Melody Companion
+# Melody Companion - Supabase Edition
 
-אפליקציית companion לדמות D&D של Melody.
+Static HTML/CSS/JS app for Vercel, now with Supabase cloud sync.
 
-## מה יש בפנים
+## What syncs
+- Character data, HP, spell slots, Bardic Inspiration
+- Sessions and quick notes
+- NPC / people tracker
+- Story threads
+- Voice recordings in private Supabase Storage
 
-- דף דמות מהיר: HP, Temp HP, AC, Bardic Inspiration, Spell Slots
-- College of Glamour features
-- Spellbook מסונן וחיפוש
-- יומן סשנים עם סיכום, רגעים אייקוניים, Loot וציטוטים
-- מעקב NPCs ומה Melody חושבת עליהם
-- חוטי עלילה פתוחים / פתורים
-- Voice Notes דרך המיקרופון
-- Export / Import של כל הדאטה הטקסטואלי כ־JSON
-- Export של סיכומי סשנים ל־TXT
-- מובייל + דסקטופ
-- PWA בסיסי להתקנה למסך הבית
+The app remains local-first. If Supabase is unavailable, text data stays in localStorage. Voice notes recorded while logged out stay in IndexedDB and can later be migrated to the cloud from the Backup / Sync screen.
 
-## איפה המידע נשמר
+## Supabase project already configured in the app
+Project URL:
+`https://bfsftmvglkqyktayaqil.supabase.co`
 
-כרגע האפליקציה היא Local First:
+The browser uses the project's publishable key. This key is intentionally public and is protected by RLS. Never put an `sb_secret_...` or service-role key in this project.
 
-- מידע טקסטואלי: `localStorage`
-- הקלטות: `IndexedDB`
+## One-time Supabase setup
+1. Open Supabase Dashboard -> SQL Editor -> New query.
+2. Paste the entire contents of `supabase-setup.sql` and click Run.
+3. Open Authentication -> URL Configuration.
+4. Set Site URL to:
+   `https://melody-companion.vercel.app`
+5. Add Redirect URL:
+   `https://melody-companion.vercel.app/`
+6. Deploy these files to GitHub/Vercel.
 
-כלומר אין צורך בבסיס נתונים כדי להתחיל לעבוד. המידע נשאר בדפדפן ובמכשיר שבו השתמשת.
+## First login
+Open the app -> גיבוי -> Supabase Cloud -> enter your email -> open the magic link sent by Supabase.
 
-חשוב: ניקוי נתוני דפדפן ימחק את המידע המקומי. לכן מומלץ לבצע Export JSON מדי פעם.
+If this browser already contains Melody data and Supabase also contains a cloud copy, the app asks which copy to keep. If the cloud is empty, the existing local copy is uploaded automatically.
 
-## העלאה ל־GitHub
+## Updating GitHub
+Replace the files in the repository with the files from this folder, especially:
+- `index.html`
+- `app.js`
+- `styles.css`
+- `service-worker.js`
 
-1. צרי repository חדש.
-2. העלי את כל הקבצים שבתיקייה הזאת לשורש ה־repository.
-3. commit + push.
-
-אין build step ואין dependencies.
-
-## העלאה ל־Vercel
-
-1. ב־Vercel בחרי Add New Project.
-2. חברי את ה־GitHub repository.
-3. Framework Preset: `Other`.
-4. Root Directory: ברירת מחדל.
-5. Build Command: להשאיר ריק.
-6. Output Directory: להשאיר ריק.
-7. Deploy.
-
-מכיוון ש־Vercel מגיש את האפליקציה ב־HTTPS, הקלטת המיקרופון אמורה לעבוד בדפדפנים תומכים לאחר אישור הרשאת מיקרופון.
-
-## סנכרון בין מכשירים
-
-ה־UI בנוי כך שאפשר להחליף את שכבת השמירה בהמשך בלי לשנות את כל האפליקציה.
-
-המלצה לפרויקט הבא:
-
-- Google Sheets + Apps Script אם רוצים משהו פשוט ונגיש.
-- Supabase אם רוצים sync אמיתי, auth והקלטות בענן.
-
-GitHub מתאים מצוין לאחסון הקוד ולגיבויים. הוא פחות מתאים למסד נתונים שמתעדכן אחרי כל קליק, כי כל שינוי דורש commit דרך API ועלול גם להפעיל deployment חדש.
-
-## הערה על Voice Notes
-
-ה־JSON export לא כולל את קבצי האודיו עצמם. לכל Voice Note יש כפתור הורדה נפרד.
+`supabase-setup.sql` is only for the Supabase SQL Editor and does not affect Vercel.

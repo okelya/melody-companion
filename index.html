@@ -233,10 +233,27 @@
               <button class="ghost-btn" id="exportTextBtn">ייצוא סיכומי סשנים כ־TXT</button>
             </div>
           </article>
-          <article class="card warning-card">
-            <div class="card-head"><h3>Sync לענן</h3><span class="badge">READY</span></div>
-            <p>הגרסה הזאת Local First. המבנה בקוד כבר מופרד כך שאפשר לחבר בהמשך Google Sheets, Supabase או API ב־Vercel בלי לבנות מחדש את הממשק.</p>
-            <p class="micro-note">GitHub לא מומלץ כמסד נתונים חי. הוא מעולה לקוד ולגיבויים, אבל פחות לשמירה אחרי כל קליק.</p>
+          <article class="card cloud-card">
+            <div class="card-head"><h3>Supabase Cloud</h3><span class="badge" id="cloudBadge">מנותק</span></div>
+            <div id="cloudLoggedOut">
+              <p>התחברות במייל תסנכרן את מלודי, הסשנים, הדמויות, חוטי העלילה וההקלטות בין המחשב לטלפון.</p>
+              <label class="cloud-email-label">אימייל<input id="cloudEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></label>
+              <div class="button-stack"><button class="primary-btn" id="cloudLoginBtn">שלחי לי קישור התחברות</button></div>
+              <p class="micro-note">לא צריך סיסמה. Supabase ישלח קישור מאובטח למייל.</p>
+            </div>
+            <div id="cloudLoggedIn" hidden>
+              <p>מחובר כ־<b id="cloudUserEmail"></b></p>
+              <div class="cloud-status-grid">
+                <div><span>סטטוס</span><strong id="cloudStatusText">מסונכרן</strong></div>
+                <div><span>סנכרון אחרון</span><strong id="cloudLastSync">—</strong></div>
+              </div>
+              <div class="button-stack">
+                <button class="primary-btn" id="cloudSyncBtn">סנכרן עכשיו</button>
+                <button class="ghost-btn" id="cloudMigrateVoiceBtn">העלה הקלטות מקומיות לענן</button>
+                <button class="ghost-btn" id="cloudLogoutBtn">התנתקות</button>
+              </div>
+              <p class="micro-note">אחרי התחברות, כל שינוי חדש נשמר גם מקומית וגם בענן.</p>
+            </div>
           </article>
         </div>
       </section>
@@ -263,6 +280,7 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
 </body>
 </html>
