@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#160d19" />
+  <meta name="description" content="Melody Companion, character sheet, session journal, NPC tracker, story threads and voice notes." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Melody Companion</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="ניווט ראשי">
+      <div class="brand">
+        <div class="sigil">M</div>
+        <div>
+          <div class="brand-title">MELODY</div>
+          <div class="brand-sub">COLLEGE OF GLAMOUR</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav-btn active" data-view="dashboard">✦ <span>דאשבורד</span></button>
+        <button class="nav-btn" data-view="character">♬ <span>דמות</span></button>
+        <button class="nav-btn" data-view="spells">✧ <span>קסמים</span></button>
+        <button class="nav-btn" data-view="sessions">☾ <span>סשנים</span></button>
+        <button class="nav-btn" data-view="people">♟ <span>דמויות</span></button>
+        <button class="nav-btn" data-view="threads">⌁ <span>חוטי עלילה</span></button>
+        <button class="nav-btn" data-view="voice">● <span>הקלטות</span></button>
+        <button class="nav-btn" data-view="backup">⇅ <span>גיבוי</span></button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="save-dot" id="saveDot"></div>
+        <span id="saveText">נשמר מקומית</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">HORNY WINGS</p>
+          <h1 id="pageTitle">הדאשבורד של מלודי</h1>
+        </div>
+        <div class="top-actions">
+          <button class="ghost-btn" id="quickNoteBtn">+ הערה מהירה</button>
+          <button class="icon-btn" id="mobileNavBtn" aria-label="פתח תפריט">☰</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="hero-grid">
+          <article class="hero-card">
+            <div class="hero-glow"></div>
+            <div class="hero-kicker">LEVEL <span id="dashLevel">3</span> BARD</div>
+            <h2>Melody</h2>
+            <p class="hero-copy">מוזיקה, אשליות, אמפתיה והחלטות מפוקפקות. עכשיו עם יותר כוח.</p>
+            <div class="hero-tags">
+              <span>Tiefling</span><span>College of Glamour</span><span>Wayfarer</span>
+            </div>
+          </article>
+
+          <article class="card hp-card">
+            <div class="card-head"><h3>HP</h3><span class="muted">חיים נוכחיים</span></div>
+            <div class="hp-row">
+              <button class="round-btn" data-hp="-1">−</button>
+              <div class="hp-number"><span id="hpCurrentDisplay">24</span><small>/ <span id="hpMaxDisplay">24</span></small></div>
+              <button class="round-btn" data-hp="1">+</button>
+            </div>
+            <div class="mini-grid">
+              <label>Temp HP<input id="tempHpQuick" type="number" min="0" value="0"></label>
+              <label>AC<input id="acQuick" type="number" min="0" value="12"></label>
+            </div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="card resource-card">
+            <div class="card-head"><h3>Bardic Inspiration</h3><span class="muted">d6</span></div>
+            <div class="resource-pips" id="bardicPips"></div>
+            <button class="small-btn" id="resetBardic">ריסט</button>
+          </article>
+
+          <article class="card resource-card">
+            <div class="card-head"><h3>Spell Slots</h3><span class="muted">Level 3</span></div>
+            <div class="slot-line"><b>Level 1</b><div class="resource-pips" id="slot1Pips"></div></div>
+            <div class="slot-line"><b>Level 2</b><div class="resource-pips" id="slot2Pips"></div></div>
+            <button class="small-btn" id="resetSlots">Long Rest</button>
+          </article>
+
+          <article class="card quick-stats">
+            <div class="stat"><span>Spell Save DC</span><strong id="dashSpellDc">13</strong></div>
+            <div class="stat"><span>Spell Attack</span><strong id="dashSpellAtk">+5</strong></div>
+            <div class="stat"><span>Speed</span><strong>30</strong></div>
+            <div class="stat"><span>Passive Perception</span><strong>15</strong></div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid two-col">
+          <article class="card">
+            <div class="card-head"><h3>פתוח כרגע</h3><button class="link-btn" data-jump="threads">לכל החוטים</button></div>
+            <div id="dashThreads" class="stack-list"></div>
+          </article>
+          <article class="card">
+            <div class="card-head"><h3>מהסשן האחרון</h3><button class="link-btn" data-jump="sessions">ליומן</button></div>
+            <div id="dashLastSession" class="empty-state">עוד אין סשן שמור.</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-character">
+        <div class="section-grid">
+          <article class="card form-card">
+            <div class="card-head"><h3>פרטי דמות</h3><span class="muted">ניתן לעריכה</span></div>
+            <div class="form-grid">
+              <label>שם<input data-char="name"></label>
+              <label>Level<input data-char="level" type="number" min="1" max="20"></label>
+              <label>Class<input data-char="className"></label>
+              <label>Subclass<input data-char="subclass"></label>
+              <label>Species<input data-char="species"></label>
+              <label>Background<input data-char="background"></label>
+              <label>Max HP<input data-char="hpMax" type="number" min="1"></label>
+              <label>Current HP<input data-char="hpCurrent" type="number" min="0"></label>
+              <label>Temp HP<input data-char="tempHp" type="number" min="0"></label>
+              <label>AC<input data-char="ac" type="number" min="0"></label>
+              <label>Spell Save DC<input data-char="spellDc" type="number"></label>
+              <label>Spell Attack<input data-char="spellAttack"></label>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head"><h3>Ability Scores</h3></div>
+            <div class="ability-grid" id="abilityGrid"></div>
+          </article>
+        </div>
+
+        <div class="section-grid">
+          <article class="card">
+            <div class="card-head"><h3>Class Features</h3></div>
+            <div class="feature-list">
+              <div><b>Bardic Inspiration</b><p>d6, שלושה שימושים לפי Charisma +3.</p></div>
+              <div><b>Beguiling Magic</b><p>אחרי Enchantment או Illusion עם spell slot, אפשר לנסות Charm או Frighten על יצור נוסף.</p></div>
+              <div><b>Mantle of Inspiration</b><p>Bonus Action, מוציאה Bardic Inspiration, מעניקה Temporary HP ומאפשרת תנועה בטוחה לבני ברית.</p></div>
+              <div><b>Jack of All Trades</b><p>חצי Proficiency Bonus לבדיקות Skill שאין לך בהן proficiency.</p></div>
+              <div><b>Expertise</b><p>לפי הדף שלך: Performance ו־Persuasion.</p></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head"><h3>Species Features</h3></div>
+            <div class="feature-list">
+              <div><b>Darkvision</b><p>60 ft.</p></div>
+              <div><b>Fire Resistance</b><p>Infernal Legacy.</p></div>
+              <div><b>Thaumaturgy</b><p>Cantrip מה־Tiefling.</p></div>
+              <div><b>Hellish Rebuke</b><p>ברמה 3, פעם אחת בלי spell slot בכל Long Rest, ואפשר גם עם slot מתאים.</p></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-spells">
+        <div class="toolbar">
+          <div class="segmented" id="spellFilters">
+            <button class="active" data-spell-filter="all">הכול</button>
+            <button data-spell-filter="cantrip">Cantrips</button>
+            <button data-spell-filter="1">Level 1</button>
+            <button data-spell-filter="2">Level 2</button>
+            <button data-spell-filter="auto">אוטומטי</button>
+          </div>
+          <input id="spellSearch" class="search" placeholder="חיפוש קסם..." />
+        </div>
+        <div class="spell-grid" id="spellGrid"></div>
+      </section>
+
+      <section class="view" id="view-sessions">
+        <div class="toolbar">
+          <button class="primary-btn" id="addSessionBtn">+ סשן חדש</button>
+          <input id="sessionSearch" class="search" placeholder="חיפוש בסשנים..." />
+        </div>
+        <div id="sessionsList" class="journal-list"></div>
+      </section>
+
+      <section class="view" id="view-people">
+        <div class="toolbar">
+          <button class="primary-btn" id="addPersonBtn">+ דמות חדשה</button>
+          <input id="peopleSearch" class="search" placeholder="חיפוש דמות..." />
+        </div>
+        <div id="peopleGrid" class="people-grid"></div>
+      </section>
+
+      <section class="view" id="view-threads">
+        <div class="toolbar">
+          <button class="primary-btn" id="addThreadBtn">+ חוט עלילה</button>
+          <select id="threadFilter" class="select">
+            <option value="all">הכול</option>
+            <option value="open">פתוח</option>
+            <option value="resolved">נפתר</option>
+          </select>
+        </div>
+        <div id="threadsList" class="thread-list"></div>
+      </section>
+
+      <section class="view" id="view-voice">
+        <div class="voice-layout">
+          <article class="card recorder-card">
+            <div class="record-orb" id="recordOrb"><span></span></div>
+            <h3>Voice Note</h3>
+            <p class="muted" id="recordStatus">מוכן להקלטה</p>
+            <div class="timer" id="recordTimer">00:00</div>
+            <div class="record-actions">
+              <button class="primary-btn" id="startRecord">התחל הקלטה</button>
+              <button class="danger-btn" id="stopRecord" disabled>עצור</button>
+            </div>
+            <p class="micro-note">הקלטות נשמרות מקומית בדפדפן הזה. ב־Vercel ההקלטה תעבוד על HTTPS.</p>
+          </article>
+          <article class="card">
+            <div class="card-head"><h3>הקלטות שמורות</h3></div>
+            <div id="voiceList" class="voice-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-backup">
+        <div class="section-grid">
+          <article class="card">
+            <div class="card-head"><h3>גיבוי והעברה</h3></div>
+            <p>המידע הטקסטואלי נשמר אוטומטית בדפדפן. אפשר לייצא קובץ JSON ולהעביר למחשב או לטלפון אחר.</p>
+            <div class="button-stack">
+              <button class="primary-btn" id="exportBtn">ייצוא JSON</button>
+              <label class="file-btn">ייבוא JSON<input type="file" id="importInput" accept="application/json"></label>
+              <button class="ghost-btn" id="exportTextBtn">ייצוא סיכומי סשנים כ־TXT</button>
+            </div>
+          </article>
+          <article class="card warning-card">
+            <div class="card-head"><h3>Sync לענן</h3><span class="badge">READY</span></div>
+            <p>הגרסה הזאת Local First. המבנה בקוד כבר מופרד כך שאפשר לחבר בהמשך Google Sheets, Supabase או API ב־Vercel בלי לבנות מחדש את הממשק.</p>
+            <p class="micro-note">GitHub לא מומלץ כמסד נתונים חי. הוא מעולה לקוד ולגיבויים, אבל פחות לשמירה אחרי כל קליק.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="editorDialog" class="dialog">
+    <form method="dialog" id="editorForm">
+      <div class="dialog-head"><h3 id="dialogTitle">עריכה</h3><button class="icon-btn" value="cancel">×</button></div>
+      <div id="dialogFields"></div>
+      <div class="dialog-actions">
+        <button class="ghost-btn" value="cancel">ביטול</button>
+        <button class="primary-btn" id="dialogSave" value="default">שמור</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="quickDialog" class="dialog small-dialog">
+    <form method="dialog" id="quickForm">
+      <div class="dialog-head"><h3>הערה מהירה</h3><button class="icon-btn" value="cancel">×</button></div>
+      <label>מה קרה עכשיו?<textarea id="quickNoteText" rows="5" placeholder="למשל: קיילן שוב עשה משהו מפוקפק..."></textarea></label>
+      <div class="dialog-actions"><button class="primary-btn" id="quickSave" value="default">שמור לסשן האחרון</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
